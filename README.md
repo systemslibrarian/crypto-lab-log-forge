@@ -44,6 +44,8 @@ Discrete-log assumptions support DH and many signatures/proofs. Classical generi
 
 Primary references: Katz–Lindell third edition Chapter 10; [HAC §3.6](https://cacr.uwaterloo.ca/hac/about/chap3.pdf); [Pollard 1978](https://doi.org/10.1090/S0025-5718-1978-0491431-9); [Pohlig–Hellman 1978](https://doi.org/10.1109/TIT.1978.1055817); [Shoup 1997](https://www.shoup.net/papers/dlbounds1.pdf); [Logjam](https://weakdh.org/imperfect-forward-secrecy-ccs15.pdf); [NIST SP 800-57 Part 1 Rev 5 Table 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf); [Boneh–Shoup v0.6 §16.1.4 and Exercise 16.3](https://toc.cryptobook.us/); [Cheon, EUROCRYPT 2006](https://iacr.org/archive/eurocrypt2006/40040001/40040001.pdf); and [RFC 9497 §7.2.3](https://www.rfc-editor.org/rfc/rfc9497#section-7.2.3). The NIST ECC ranges are preserved rather than presented as exact equalities.
 
+**Research note.** [Liu, Zhang and Ren, ePrint 2026/3020](https://opencryptology.org/2026/3020) (23 November 2026, preprint) report a deterministic classical algorithm with subexponential asymptotic running time for prime-field multiplicative groups and elliptic curves of prime order over prime fields. The result depends on an earlier Boolean tensor contraction construction and gives no practical key-recovery benchmark for P-256. The square-root scale still applies to generic algorithms, which do not use the arithmetic inside a group element. The lab does not run the preprint’s algorithm.
+
 ## How to Run Locally
 
 Node 22 or newer:
