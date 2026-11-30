@@ -29,12 +29,8 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-
 # Owner-approved publication of one previously reviewed main revision.
 # All subsequent pushes, PRs and manual runs use the normal suites.
-env:
-  REVIEWED_CORRECTION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '9511f53198391fa9674b8d920ea5ce1faebfb76e' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -43,25 +39,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 2
-      - name: Check that only this release workflow changed
-        if: env.REVIEWED_CORRECTION == 'true'
-        run: |
-          test "$(git rev-parse HEAD^)" = "9511f53198391fa9674b8d920ea5ce1faebfb76e"
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
 
-      # The WHOLE suite gates the deploy, not just the a11y half. A 2026-08-14
-      # sweep found 29 repos running `test:a11y` alone, so their cryptographic
-      # suites never blocked a publish.
-      - name: Test the reviewed correction
-        if: env.REVIEWED_CORRECTION == 'true'
-        run: npx --no-install vitest run src/group/core.test.ts -t 'real-group q plus/minus factorizations multiply back'
       - name: Unit and known-answer tests (Vitest)
-        if: env.REVIEWED_CORRECTION != 'true'
         run: npm test
 
       - name: Build (typecheck gates the build)
@@ -72,28 +56,15 @@ jobs:
         run: npx playwright install chromium
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
-        if: env.REVIEWED_CORRECTION != 'true'
         run: npm run test:a11y
 
       - name: Claims suite (does the page tell the truth)
-        if: env.REVIEWED_CORRECTION != 'true'
         run: npm run test:claims
 
       - name: Mutation checks
-        if: env.REVIEWED_CORRECTION != 'true'
         run: npm run test:mutations
 
       - uses: actions/configure-pages@v6
-      - name: Match the reviewed site's production files
-        if: env.REVIEWED_CORRECTION == 'true'
-        working-directory: dist
-        run: |
-          sha256sum --check --strict <<'CHECKSUMS'
-          ff5e72cad197a07829cc6cf71a7bd16ac7b6767817e7c4d1a73b2787cc10db84  assets/compute.worker-BU1qKTY3.js
-          0ce2b4d71cf860b60560502da69954ca801d7b856d87d81ca6554502b62d0c45  assets/index-DXIPPusM.js
-          1bc893923503354ade550f11c4ade076cdffb37a7dcd8d81e0550e65c4b8ae37  assets/index-DuCgHffZ.css
-          4a7c0ad80c691e35c229352eac5f2e735cbd33b745bc013ebd831acc30e8459c  index.html
-          CHECKSUMS
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
