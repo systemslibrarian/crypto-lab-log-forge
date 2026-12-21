@@ -1,0 +1,44 @@
+{
+  "checkedUtc": "2026-12-21T14:45:15.297215+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL18604",
+      "catalogRowAtCheck": 43637,
+      "doi": "10.17487/RFC5869",
+      "crossrefDoi": "10.17487/rfc5869",
+      "title": [
+        "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+      ],
+      "subtitle": [],
+      "authors": [
+        "H. Krawczyk",
+        "P. Eronen"
+      ],
+      "editors": [],
+      "year": 2010,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc5869",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
+      "note": null
+    },
+    {
+      "catalogId": "CL31224",
+      "catalogRowAtCheck": 57736,
+      "doi": "10.17487/RFC9846",
+      "crossrefDoi": "10.17487/rfc9846",
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "authors": [
+        "E. Rescorla"
+      ],
+      "year": 2026,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9846",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9846",
+      "sourceSectionsConsulted": "4.2.2",
+      "catalogIdentityStatus": "verified"
+    }
+  ]
+}

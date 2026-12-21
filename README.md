@@ -115,3 +115,14 @@ progress update or error, so a retired run cannot replace a newer result.
 above and on the page now points to RFC 9846 §7.1 (Key Schedule) and §7.4 (Asymmetric Shared
 Secret Calculation, formerly "(EC)DHE Shared Secret Calculation"), which keep RFC 8446's
 section numbers.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **HKDF component.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand key-derivation specification.
+- **TLS 1.3 application context.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The TLS 1.3 protocol specification cited as application context.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
