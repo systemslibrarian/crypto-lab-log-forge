@@ -4,7 +4,7 @@ Discrete logarithms · generic algorithms · Pohlig–Hellman · index calculus
 
 ## What It Is
 
-A browser-only laboratory that actually recovers discrete logarithms in finite fields, their prime-order subgroups, and a verified toy elliptic curve. It also shows how a validated static-DH oracle can surrender its long-lived exponent through Cheon’s attack. Every displayed exponent is checked with independent arithmetic before display. It is a teaching demo, not production cryptography.
+A browser-only laboratory that actually recovers discrete logarithms in finite fields, their prime-order subgroups, and a verified toy elliptic curve. It also shows how a validated static-DH oracle can surrender its long-lived exponent through Cheon’s attack. Every displayed exponent is checked with independent arithmetic before display. It is a teaching demo, not production cryptography. In the Challenge, students write their own Pohlig–Hellman attack in Python, inside the page, and measure how often it works.
 
 Built to the [Crypto Lab master template](https://github.com/systemslibrarian/crypto-lab/blob/main/audits/_MASTER-TEMPLATE.md). The original brief is included; scope corrections below are deliberate. Fleet chrome and accessibility machinery derive from MIT-licensed Crypto Lab work by Paul Clark.
 
@@ -17,6 +17,29 @@ Built to the [Crypto Lab master template](https://github.com/systemslibrarian/cr
 5. **Weak group forge:** fresh targets with smooth order, short exponents, a small field, or a prime-order toy curve. Every solver gets the same calibrated budgets, and every outcome is shown.
 6. **Cost and key lengths:** separate field/order axes, formula lines, discrete measured points, NIST's classical-strength table, and the historical Logjam results.
 7. **Static DH oracle:** Cheon’s q−1 attack recovers a static Diffie–Hellman key from d validated oracle answers, then recomputes query-budget divisors for three real group orders.
+8. **Challenge:** write a Python program that recovers a secret exponent, and run it against 10 to 20 fresh games. It is the last tab.
+
+## Challenge: recover a secret exponent
+
+Every game draws a new secret exponent x and shows h = g^x mod p. The student's program calls `oracle.info()` and receives `p`, `g`, `h`, the `order` of g and the prime `factors` of that order. It returns one number as exactly 16 bytes, most significant byte first. There are two exercises, on the two groups that Exhibit 2 also offers:
+
+| Exercise | Order of g | A game is won when |
+| --- | --- | --- |
+| Recover all of x when the order is smooth | 2^89 · 3^23 · 5, for a 128-bit p | the number is smaller than the order, and g raised to it is h |
+| Recover a part of x when one prime factor is large | 2 · 3 · 7 · 13441 · (a prime of 237 bits), for a 256-bit p | the number is smaller than 564522 and is the remainder of x after division by 564522 |
+
+The lab's own independent verifier judges both. After a game, the page says for which prime powers of the order the number was right.
+
+Predicted results, from the theory:
+
+- The worked solutions win every game. They try at most 252 values in the first group and 13453 in the second.
+- The starters return 0. They win with probability 1/order (about 3.4 · 10^-39) in the first exercise and 1/564522 in the second.
+- A search of the whole group from x = 0, 1, 2, … has no better chance in practice. The first group has about 2^128 exponents, and a program is stopped after 4 seconds.
+- In the second group the attack finds about 19 of the 256 bits of x. This does not make that group safe: a 256-bit p is too small for real use.
+
+The page does not count group operations here, because p is public and the program does its own arithmetic. The time limit takes the place of the Solver race's operation cap. The unit tests do apply that cap: with 100,000 group operations, the lab's Pohlig–Hellman wins fresh games and its brute force stops without an answer.
+
+The panel offers the same games as a download, `log-forge-python-kit.zip`, built from [`python/`](python/). It needs Python 3.10 or newer and nothing else.
 
 ## When to Use It
 
@@ -75,11 +98,18 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 npm run test:mutations
+npm run test:challenge-mutations
 ```
+
+`npm test` runs 45 unit tests and the 13 tests of the Python kit. It needs `python3`, version 3.10 or newer. `npm run test:e2e` runs 30 browser tests.
 
 The unit suite covers the three K–L worked examples, all four generic methods in both representations, membership, Hasse-certified curve order, the 128-bit Lucas certificate, PH's measured operation advantage on a prime-power subgroup, ZK Arena's 564522-modulus partial leak, rank deficiency, every collected relation, Euler parity, subgroup lifting, independent verifier isolation, worker decimal serialization, the static-DH fixture and oracle boundary, Cheon recovery for every offered d, and exact multiply-back checks and twelve-base Miller–Rabin probable-prime checks of the listed real-group factors. No coverage percentage is claimed.
 
-The browser claims independently exponentiate displayed answers, check CRT residues, rederive index relations, verify the oracle chain and recovered key, recompute real-group factors/divisors, verify negative claims, inspect trace controls and assert stale-result retirement. Fourteen concrete mutations must build, move bundle bytes, fail a previously passing named claim, restore exactly and pass again. Accessibility drives the production build at 1280/320 pixels through success, refusal, intermediate trace and disclosure states using unchanged fleet contrast and non-text oracles.
+The browser claims independently exponentiate displayed answers, check CRT residues, rederive index relations, verify the oracle chain and recovered key, recompute real-group factors/divisors, verify negative claims, inspect trace controls and assert stale-result retirement. Fourteen concrete mutations must build, move bundle bytes, fail a previously passing named claim, restore exactly and pass again.
+
+The Challenge has its own checks. Its expected values were computed with PARI/GP, which also recovered every answer again from h alone, and both the page and the kit must reproduce them. The browser tests play both exercises with the starter, the worked solution and a control that searches the whole group from 0 and stops after 100,000 values. `npm run test:challenge-mutations` makes 37 deliberate mistakes in the game, one at a time, and requires the named test to fail. The result is in `mutation-evidence-challenge.json`.
+
+Accessibility drives the production build at 1280/320 pixels through success, refusal, intermediate trace and disclosure states, and through a finished and a stopped Challenge, using unchanged fleet contrast and non-text oracles.
 
 Browser verification runs in CI when supported local browser control is unavailable. Pages and grouped Dependabot auto-merge are gated on the full suite. PR checks, manual dispatch, per-ref concurrency and post-merge deployment dispatch are included.
 

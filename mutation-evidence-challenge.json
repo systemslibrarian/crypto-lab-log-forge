@@ -1,0 +1,232 @@
+{
+  "recordedAt": "2026-12-22T01:42:07.516Z",
+  "testFile": "src/challenge/exponent-recovery.test.ts",
+  "sourceSha256": "5f4da4ee7cd038d4ba183e8a2a9aaac1866034e812f50bb2e2fd1ac5cc00cfc7",
+  "baselineArtifactSha256": "8c0159cf6e92176d21f9e0f0243eb9410210ff4be7eca68d0234ad28273da9d2",
+  "restoredArtifactSha256": "8c0159cf6e92176d21f9e0f0243eb9410210ff4be7eca68d0234ad28273da9d2",
+  "mutations": [
+    {
+      "name": "the first number that is too large still counts",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "7871522b217cecb530a9b4d96b89bbbe7b3c44047e8986aab039b81796f22291",
+      "failedTest": "needs the right remainder and a number in range, each on its own"
+    },
+    {
+      "name": "every remainder counts as right",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "8588effb2921b139ffbbee8cca2370626aa3b2db6f4efe98c2c0c130d22340ab",
+      "failedTest": "needs the right remainder and a number in range, each on its own"
+    },
+    {
+      "name": "only the smallest prime power has to be right",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "64868b2a4c7f5906850363e7dc8a40ddbf6bc628bcf4cfab9aea345d26183501",
+      "failedTest": "needs the right remainder and a number in range, each on its own"
+    },
+    {
+      "name": "the range is dropped from the win",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "f71927650150b56b3539d8c62633152625b7777c312c649978a82e15bffd3402",
+      "failedTest": "needs the right remainder and a number in range, each on its own"
+    },
+    {
+      "name": "the right remainder is dropped from the win",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "2232f66cbdb615e8e56ac46e08d41af1a693bdcccf77b8830b701a3974a6e87e",
+      "failedTest": "needs the right remainder and a number in range, each on its own"
+    },
+    {
+      "name": "h is not projected before the check",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "2020e9f17b6623d4ca486aedd290154386e745628dbffc03aac378d6f8140ea9",
+      "failedTest": "reproduces every PARI/GP target and the textbook example"
+    },
+    {
+      "name": "g is not projected before the check",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "1fa5eead42633363648bb3134d273ee736d004e6b98759e848c5a658bda4300e",
+      "failedTest": "reproduces every PARI/GP target and the textbook example"
+    },
+    {
+      "name": "the two groups are swapped",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "6085688121118bc0a79767bb151aa263195a57cb617f894ebcb0a2258093d4ff",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "the prime 13441 no longer counts as small",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "ab2295474ca9c8e43a0210b3c9928280a2f2354e24f6651946e9e333344a920c",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "exponents in the order are ignored",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "98358fb85d3e25bcc6087abd7ce1d95a25f5da8cebea4d6e5b320742976694a3",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "every game has the same secret",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "2ec7a4d6af1b19e87ec28cde45510b6a78b627e976fe76b64b3ad5d40a882c41",
+      "failedTest": "draws a new exponent from the whole range for every game"
+    },
+    {
+      "name": "h changes from one call to the next in one game",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "79dba02a450eddebf2071f294fe5845a6aab2b2e236180eabd95f772ae72f72c",
+      "failedTest": "draws a new exponent from the whole range for every game"
+    },
+    {
+      "name": "the secret comes from the lower half of the range",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "31d11826a33a11d1578ea5f033ad3fd28346688be4160073a445eb915a09a24f",
+      "failedTest": "draws a new exponent from the whole range for every game"
+    },
+    {
+      "name": "p is withheld",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "56c50941c37b95c7ea4cc80798a4f5422721d4420bb3aea9a4781496ac160f83",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "g is withheld",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "ceb1caa5e207d77ea520c9d40221586d32811558cdaeac5fee1cda0d89c3567e",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "h is replaced by g",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "1cac823d5894005e217f077058545d5653beb3bd1037490c33e49b6409a50d4d",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "the order is one too large",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "e41c4d36b88023ff99b632eb10260942b7d13f8fe35566b7cd98b21187338cd3",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "the exponents of the factors are withheld",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "ccdf9ff9a60b557199b9b3d16e54cd5a6be7f43206b5e5ba437437a5c7ef4f04",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "the secret is handed out",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "bbcc62c356d79c6fcb1f15b1b2dd32d4c266e76df5386697ae49c9b5755acd06",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "6419d788b0a5d30555dbb203aebe0a829052300fc4bc91912eb90a2eb1410001",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "d1958fb945b63a9f7e03996a72e4e579cb4ccc8855c8c2f5d7e6246b76fb3dc9",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "1a45d68ad8a9482517fedb656974b9358ff995e4625d2cc308fb01855cfbe685",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() refuses a call with nothing between the parentheses",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "5c2f7f97b641cedf0ad6421380e5088a4cb858ced7379368149874745a2f0de3",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a list with something in it counts as nothing",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "5081f9e2993e946c91c97f2623c6f48d0554e4c3ac78b9c69effdc7c6407a215",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer that is too short is accepted",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "54d1b1319a9fa7ecbb9fd851a22ace23b3fbd2408fa28d9bfec2b950e2aa679d",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the least significant byte comes first",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "0035bcdd1df544d60d3d382caa7302b2bb16865e8f4c4757f492ccbb48d0d29b",
+      "failedTest": "reproduces every PARI/GP target and the textbook example"
+    },
+    {
+      "name": "an answer of any length is accepted",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "0bbf2d00a524a24e04ab568c0e500cfc613d244a59320be6783173a2c9486178",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a plain number is accepted",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "ef70240164cd122395a5b72aead5f5353ce5ecf2d1186ed8edbb17206a6f87d3",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the answer has a different length",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "eb96671d7b60424b89a69e8f38e8330c3f194dcd48aae84b9bb6ede5fdb14d4e",
+      "failedTest": "pins the limits, the two groups and the values that info() discloses"
+    },
+    {
+      "name": "every prime power is reported as right",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "3d62aea660a55594a0fbea4aaffbc80a39548f3af57442d0df467aef642e9a40",
+      "failedTest": "checks each prime power on its own and says whether all of x was found"
+    },
+    {
+      "name": "only the first digit of a prime power is checked",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "bd00e3045e585c8272b977e71aa854bdcad207cade1bc2c6d05ac31c5ac3ce99",
+      "failedTest": "checks each prime power on its own and says whether all of x was found"
+    },
+    {
+      "name": "a part of x is reported as the whole exponent",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "480ad6827c1faea10b63c194a9799935ad38a4dcbba5910f5236f34e2a2c2cf4",
+      "failedTest": "checks each prime power on its own and says whether all of x was found"
+    },
+    {
+      "name": "right and wrong parts are swapped in the explanation",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "80a71d4c2ef7296430a87ccefa48253645e2979bc8157393f65f5df0c57f1d22",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a wrong number is explained as too large",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "05d52b9d824d8bea01fc5f11bf5a90bb27e1a70515afef2e6125fe93e544a703",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the largest prime factor is named wrongly",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "b264fed158161657d3eb83eea969d6141e6ea197e56d71ca1b12c5a777bdde74",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the two checks are swapped in the record",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "bff5f92effe3ac050a8d18d6091612393ae756112c2ebf7855e506977608af2a",
+      "failedTest": "records the secret, the answer and every check after the game"
+    },
+    {
+      "name": "the record shows h in place of the secret",
+      "file": "src/challenge/exponent-recovery.ts",
+      "artifactSha256": "f0525f779dc5d62e475b612882d610d41001a0e0abf17536ca4a76a1fdad9373",
+      "failedTest": "records the secret, the answer and every check after the game"
+    }
+  ],
+  "allKilled": true
+}
