@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-21T14:45:15.297215+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged. Research and attack papers added 2026-12-23 were checked against OpenAlex (title, year, authors, abstract where OpenAlex has one) and their Master Catalog rows.",
   "records": [
     {
       "catalogId": "CL18604",
@@ -39,6 +39,112 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9846",
       "sourceSectionsConsulted": "4.2.2",
       "catalogIdentityStatus": "verified"
+    },
+    {
+      "doi": "10.1090/s0025-5718-1978-0491431-9",
+      "title": "Monte Carlo Methods for Index Computation (mod p)",
+      "authors": [
+        "John M. Pollard"
+      ],
+      "year": 1978,
+      "venue": "Mathematics of Computation 32(143)",
+      "pages": "918-924",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1090/s0025-5718-1978-0491431-9",
+      "catalogId": "CL18614",
+      "citation": "John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143):918–924, 1978.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1109/tit.1978.1055817",
+      "title": "An improved algorithm for computing logarithms over GF(p) and its cryptographic significance (Corresp.)",
+      "authors": [
+        "S. C. Pohlig",
+        "Martin E. Hellman"
+      ],
+      "year": 1978,
+      "venue": "IEEE Transactions on Information Theory 24(1)",
+      "pages": "106-110",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tit.1978.1055817",
+      "catalogId": "CL18653",
+      "citation": "Stephen C. Pohlig, Martin E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Transactions on Information Theory 24(1):106–110, 1978.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the OpenAlex abstract.",
+      "titleNote": "OpenAlex adds the journal's \"(Corresp.)\" section tag to the catalog title."
+    },
+    {
+      "doi": "10.1007/3-540-69053-0_18",
+      "title": "Lower Bounds for Discrete Logarithms and Related Problems",
+      "authors": [
+        "Victor Shoup"
+      ],
+      "year": 1997,
+      "venue": "Advances in Cryptology – EUROCRYPT '97 (Lecture Notes in Computer Science)",
+      "pages": "256-266",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69053-0_18",
+      "catalogId": "CL16293",
+      "citation": "Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note claims no more than the title and points to the lab's own text."
+    },
+    {
+      "doi": "10.1137/0406010",
+      "title": "Discrete Logarithms in GF(p) Using the Number Field Sieve",
+      "authors": [
+        "Daniel M. Gordon"
+      ],
+      "year": 1993,
+      "venue": "SIAM Journal on Discrete Mathematics 6(1)",
+      "pages": "124-138",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0406010",
+      "catalogId": "CL31223",
+      "citation": "Daniel M. Gordon. Discrete Logarithms in GF(p) Using the Number Field Sieve. SIAM Journal on Discrete Mathematics 6(1):124–138, 1993.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1145/2810103.2813707",
+      "title": "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice",
+      "authors": [
+        "David Adrian",
+        "Karthikeyan Bhargavan",
+        "Zakir Durumeric",
+        "Pierrick Gaudry",
+        "Matthew Green",
+        "J. Alex Halderman",
+        "Nadia Heninger",
+        "Drew Springall",
+        "Emmanuel Thomé",
+        "Luke Valenta",
+        "Benjamin VanderSloot",
+        "Eric Wustrow",
+        "Santiago Zanella-Béguelin",
+        "Paul Zimmermann"
+      ],
+      "year": 2015,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "5-17",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813707",
+      "catalogId": "CL10326",
+      "citation": "David Adrian, Karthikeyan Bhargavan, Zakir Durumeric, Pierrick Gaudry, Matthew Green, J. Alex Halderman, Nadia Heninger, Drew Springall, Emmanuel Thomé, Luke Valenta, Benjamin VanderSloot, Eric Wustrow, Santiago Zanella-Béguelin, Paul Zimmermann. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), pp. 5–17, 2015.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the OpenAlex abstract.",
+      "titleNote": "The catalog title omits the subtitle that OpenAlex gives."
+    },
+    {
+      "doi": "10.1007/11761679_1",
+      "title": "Security Analysis of the Strong Diffie-Hellman Problem",
+      "authors": [
+        "Jung Hee Cheon"
+      ],
+      "year": 2006,
+      "venue": "Advances in Cryptology – EUROCRYPT 2006 (Lecture Notes in Computer Science)",
+      "pages": "1-11",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_1",
+      "catalogId": "CL15460",
+      "citation": "Jung Hee Cheon. Security Analysis of the Strong Diffie-Hellman Problem. Advances in Cryptology – EUROCRYPT 2006, pp. 1–11, 2006.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row, which records the venue (EUROCRYPT 2006) but no year or author; OpenAlex gives 2006 and Jung Hee Cheon. OpenAlex has no abstract for this paper, so the note claims no more than the title and points to the lab's own text on Cheon's q − 1 method."
     }
   ]
 }

@@ -84,12 +84,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-[Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/), [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/), [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/), [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/), [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/), [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/), [Hash Hunt](https://systemslibrarian.github.io/crypto-lab-hash-hunt/).
-
-The overlap review matches the sibling commits pinned in the brief. ZK Arena already implements partial Pohlig–Hellman; its parameters, not its attack code, are reused as a cross-implementation fixture. Existing BSGS attacks remain linked. Log Forge adds digit lifting, a generic cross-representation comparison and real index-calculus precomputation.
-
 ## Build & Verify
 
 ```sh
@@ -150,9 +144,32 @@ section numbers.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Pollard rho and kangaroo methods.** John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143):918–924, 1978. [doi:10.1090/s0025-5718-1978-0491431-9](https://doi.org/10.1090/s0025-5718-1978-0491431-9). Introduces a method that needs no stored table and about √p operations, and a kangaroo method for a logarithm known to lie in an interval of width w, in about √w operations: the rho and kangaroo walks of Exhibits 1 and 3, and the method that the short-exponent preset of Exhibit 5 expects.
+- **Pohlig–Hellman attack on smooth group orders.** Stephen C. Pohlig, Martin E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Transactions on Information Theory 24(1):106–110, 1978. [doi:10.1109/tit.1978.1055817](https://doi.org/10.1109/tit.1978.1055817). Computes logarithms in GF(p) in about log² p operations when p − 1 has only small prime factors, and concludes that such primes must be avoided: the digit lifting of Exhibit 2, the smooth-order preset of Exhibit 5 and both exercises of the Challenge.
+- **Square-root lower bound for generic algorithms.** Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997. [doi:10.1007/3-540-69053-0_18](https://doi.org/10.1007/3-540-69053-0_18). Gives lower bounds for generic discrete-log algorithms, which use the group operations but not the arithmetic inside an element: the square-root scale that Exhibit 6 draws for baby-step giant-step, rho and kangaroo once Pohlig–Hellman has split the order.
+- **Number field sieve for discrete logarithms in GF(p).** Daniel M. Gordon. Discrete Logarithms in GF(p) Using the Number Field Sieve. SIAM Journal on Discrete Mathematics 6(1):124–138, 1993. [doi:10.1137/0406010](https://doi.org/10.1137/0406010). Solves discrete logarithms in GF(p) with a number field sieve in heuristic time L_p[1/3; 3^(2/3)], the subexponential family whose later constant (64/9)^(1/3) Exhibit 6 draws as a formula only; it is why the key-length table there asks for a field p far larger than the subgroup order q.
+- **Logjam: number field sieve against a shared 512-bit group.** David Adrian, Karthikeyan Bhargavan, Zakir Durumeric, Pierrick Gaudry, Matthew Green, J. Alex Halderman, Nadia Heninger, Drew Springall, Emmanuel Thomé, Luke Valenta, Benjamin VanderSloot, Eric Wustrow, Santiago Zanella-Béguelin, Paul Zimmermann. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), pp. 5–17, 2015. [doi:10.1145/2810103.2813707](https://doi.org/10.1145/2810103.2813707). Downgrades TLS to export-grade Diffie–Hellman and runs the number field sieve, so that after a week-long precomputation for one 512-bit group each logarithm takes about a minute, with 82% of vulnerable servers using that single group: the historical stakes card of Exhibit 6.
+- **Cheon’s attack on the strong Diffie–Hellman problem.** Jung Hee Cheon. Security Analysis of the Strong Diffie-Hellman Problem. Advances in Cryptology – EUROCRYPT 2006, pp. 1–11, 2006. [doi:10.1007/11761679_1](https://doi.org/10.1007/11761679_1). The analysis behind Exhibit 7, which runs its q − 1 method: a static Diffie–Hellman key holder that returns raw answers gives up its exponent from d validated answers when d divides q − 1, with tables of about √((q − 1)/d) + √d entries.
 - **HKDF component.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand key-derivation specification.
 - **TLS 1.3 application context.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The TLS 1.3 protocol specification cited as application context.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
+- [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/)
+- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
+- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
+- [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/)
+- [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The overlap review matches the sibling commits pinned in the brief. ZK Arena already implements partial Pohlig–Hellman; its parameters, not its attack code, are reused as a cross-implementation fixture. Existing BSGS attacks remain linked. Log Forge adds digit lifting, a generic cross-representation comparison and real index-calculus precomputation.
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

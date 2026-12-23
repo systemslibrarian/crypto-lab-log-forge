@@ -134,14 +134,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Pollard rho and kangaroo methods.</strong> John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143):918–924, 1978. <a href="https://doi.org/10.1090/s0025-5718-1978-0491431-9" target="_blank" rel="noopener noreferrer">doi:10.1090/s0025-5718-1978-0491431-9</a>. Introduces a method that needs no stored table and about √p operations, and a kangaroo method for a logarithm known to lie in an interval of width w, in about √w operations: the rho and kangaroo walks of Exhibits 1 and 3, and the method that the short-exponent preset of Exhibit 5 expects.</li>
+      <li><strong>Pohlig–Hellman attack on smooth group orders.</strong> Stephen C. Pohlig, Martin E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Transactions on Information Theory 24(1):106–110, 1978. <a href="https://doi.org/10.1109/tit.1978.1055817" target="_blank" rel="noopener noreferrer">doi:10.1109/tit.1978.1055817</a>. Computes logarithms in GF(p) in about log² p operations when p − 1 has only small prime factors, and concludes that such primes must be avoided: the digit lifting of Exhibit 2, the smooth-order preset of Exhibit 5 and both exercises of the Challenge.</li>
+      <li><strong>Square-root lower bound for generic algorithms.</strong> Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997. <a href="https://doi.org/10.1007/3-540-69053-0_18" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69053-0_18</a>. Gives lower bounds for generic discrete-log algorithms, which use the group operations but not the arithmetic inside an element: the square-root scale that Exhibit 6 draws for baby-step giant-step, rho and kangaroo once Pohlig–Hellman has split the order.</li>
+      <li><strong>Number field sieve for discrete logarithms in GF(p).</strong> Daniel M. Gordon. Discrete Logarithms in GF(p) Using the Number Field Sieve. SIAM Journal on Discrete Mathematics 6(1):124–138, 1993. <a href="https://doi.org/10.1137/0406010" target="_blank" rel="noopener noreferrer">doi:10.1137/0406010</a>. Solves discrete logarithms in GF(p) with a number field sieve in heuristic time L_p[1/3; 3^(2/3)], the subexponential family whose later constant (64/9)^(1/3) Exhibit 6 draws as a formula only; it is why the key-length table there asks for a field p far larger than the subgroup order q.</li>
+      <li><strong>Logjam: number field sieve against a shared 512-bit group.</strong> David Adrian, Karthikeyan Bhargavan, Zakir Durumeric, Pierrick Gaudry, Matthew Green, J. Alex Halderman, Nadia Heninger, Drew Springall, Emmanuel Thomé, Luke Valenta, Benjamin VanderSloot, Eric Wustrow, Santiago Zanella-Béguelin, Paul Zimmermann. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), pp. 5–17, 2015. <a href="https://doi.org/10.1145/2810103.2813707" target="_blank" rel="noopener noreferrer">doi:10.1145/2810103.2813707</a>. Downgrades TLS to export-grade Diffie–Hellman and runs the number field sieve, so that after a week-long precomputation for one 512-bit group each logarithm takes about a minute, with 82% of vulnerable servers using that single group: the historical stakes card of Exhibit 6.</li>
+      <li><strong>Cheon’s attack on the strong Diffie–Hellman problem.</strong> Jung Hee Cheon. Security Analysis of the Strong Diffie-Hellman Problem. Advances in Cryptology – EUROCRYPT 2006, pp. 1–11, 2006. <a href="https://doi.org/10.1007/11761679_1" target="_blank" rel="noopener noreferrer">doi:10.1007/11761679_1</a>. The analysis behind Exhibit 7, which runs its q − 1 method: a static Diffie–Hellman key holder that returns raw answers gives up its exponent from d validated answers when d divides q − 1, with tables of about √((q − 1)/d) + √d entries.</li>
       <li><strong>HKDF component.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand key-derivation specification.</li>
       <li><strong>TLS 1.3 application context.</strong> E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. <a href="https://doi.org/10.17487/RFC9846" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9846</a>. The TLS 1.3 protocol specification cited as application context.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-factor-forge/">Factor Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-arena/">ZK Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/">DH MITM</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-function-key/">Function Key</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/">Curve Lens</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
 <script type="module" src="/src/main.ts"></script></body></html>

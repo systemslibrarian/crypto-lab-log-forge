@@ -1,0 +1,26 @@
+[
+  {
+    "id": "factor-forge",
+    "title": "Factor Forge"
+  },
+  {
+    "id": "zk-arena",
+    "title": "ZK Arena"
+  },
+  {
+    "id": "elgamal-plain",
+    "title": "ElGamal Plain"
+  },
+  {
+    "id": "diffie-hellman-mitm",
+    "title": "DH MITM"
+  },
+  {
+    "id": "function-key",
+    "title": "Function Key"
+  },
+  {
+    "id": "curve-lens",
+    "title": "Curve Lens"
+  }
+]
