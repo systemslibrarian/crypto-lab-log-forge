@@ -29,7 +29,7 @@
     "doi": "10.1137/0406010",
     "catalogId": "CL31223",
     "checkedUtc": "2026-12-23",
-    "note": "Solves discrete logarithms in GF(p) with a number field sieve in heuristic time L_p[1/3; 3^(2/3)], the subexponential family whose later constant (64/9)^(1/3) Exhibit 6 draws as a formula only; it is why the key-length table there asks for a field p far larger than the subgroup order q."
+    "note": "Solves discrete logarithms in GF(p) with a number field sieve in heuristic time L_p[1/3; 3^(2/3)], the subexponential family whose smaller constant (64/9)^(1/3) Exhibit 6 draws as a formula only; it is why the key-length table there asks for a field p far larger than the subgroup order q."
   },
   {
     "label": "Logjam: number field sieve against a shared 512-bit group",
