@@ -64,7 +64,9 @@ test('the Challenge is the last tab, and a program survives a change of tab', as
   const address = () => new URL(page.url()).hash;
 
   await page.goto('./');
-  await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+  // The strip's number (08) is aria-hidden, so the tab is named by its title alone.
+  await expect(page.getByRole('tab').last()).toHaveAccessibleName('Challenge');
+  await expect(page.getByRole('tab').last()).toHaveText(/^\d{2} Challenge$/);
   await expect(panel).toBeHidden();
   await tab.click();
   await expect(panel).toBeVisible();

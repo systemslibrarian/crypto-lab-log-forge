@@ -115,12 +115,6 @@ Real-size groups appear only in formulas and the key-length table. The inspectab
 
 The Crypto Lab catalog integration records this lab’s concept, level, source evidence and fleet automation. Playwright port 4227 is unique across all 223 registered configurations; strictPort is enforced and existing servers are never reused.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ### Static-DH correction
 
 A failed first Cheon search reports only the table it actually built. Out-of-range
@@ -173,3 +167,9 @@ The research papers and specifications behind this lab: where each construction 
 The overlap review matches the sibling commits pinned in the brief. ZK Arena already implements partial Pohlig–Hellman; its parameters, not its attack code, are reused as a cross-implementation fixture. Existing BSGS attacks remain linked. Log Forge adds digit lifting, a generic cross-representation comparison and real index-calculus precomputation.
 
 The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
