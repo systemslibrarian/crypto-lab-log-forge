@@ -95,7 +95,7 @@ npm run test:mutations
 npm run test:challenge-mutations
 ```
 
-`npm test` runs 45 unit tests and the 13 tests of the Python kit. It needs `python3`, version 3.10 or newer. `npm run test:e2e` runs 30 browser tests.
+`npm test` runs 45 unit tests and the 20 tests of the Python kit. It needs `python3`, version 3.10 or newer. `npm run test:e2e` runs 30 browser tests.
 
 The unit suite covers the three K–L worked examples, all four generic methods in both representations, membership, Hasse-certified curve order, the 128-bit Lucas certificate, PH's measured operation advantage on a prime-power subgroup, ZK Arena's 564522-modulus partial leak, rank deficiency, every collected relation, Euler parity, subgroup lifting, independent verifier isolation, worker decimal serialization, the static-DH fixture and oracle boundary, Cheon recovery for every offered d, and exact multiply-back checks and twelve-base Miller–Rabin probable-prime checks of the listed real-group factors. No coverage percentage is claimed.
 
